@@ -1,0 +1,17 @@
+const {launch,attach,sleep}=require('./cdp');(async()=>{const p=await launch();const b=await attach();await b.send('Page.enable');await b.send('Runtime.enable');
+const errs=[];await b.metrics(390,844,true);await b.goto('http://127.0.0.1:4320/index.html');await sleep(2000);
+await b.shot('m-hero.png');
+const r=await b.evaluate(`(async()=>{const S=ms=>new Promise(r=>setTimeout(r,ms));const o={};
+o.dir=document.documentElement.dir;o.boot=document.documentElement.className;o.waTop=getComputedStyle(document.querySelector('.wa-float')).opacity;
+document.querySelectorAll('.tile')[1].click();await S(300);o.nailsCards=document.querySelectorAll('#catalog .card').length;o.activeTab=document.querySelector('#tabs .active').textContent;
+document.querySelectorAll('#catalog .add')[0].click();await S(100);o.float=document.querySelector('#float').textContent;
+scrollTo(0,3000);await S(600);o.waScrolled=getComputedStyle(document.querySelector('.wa-float')).opacity;
+document.querySelector('#panel .pill').click();await S(100);document.querySelector('#date').value='2026-12-30';document.querySelector('#date').dispatchEvent(new Event('change'));document.querySelector('#panel .pill').click();await S(100);
+const n=document.querySelector('#name');n.value='تجربة';n.dispatchEvent(new Event('input'));const ph=document.querySelector('#phone');ph.value='0551234567';ph.dispatchEvent(new Event('input'));
+o.labelsOk=[...document.querySelectorAll('#panel label[for]')].every(l=>document.getElementById(l.htmlFor));
+document.querySelector('#panel .plain').click();await S(50);document.querySelector('#panel .pill').click();await S(50);o.nameKept=document.querySelector('#name').value;
+document.querySelector('#panel .pill').click();await S(100);o.wa=decodeURIComponent(document.querySelector('#waRequest').href).slice(0,140);
+document.querySelector('#lang').click();await S(200);o.afterToggle=document.documentElement.dir+' '+localStorage.getItem('wn-lang');return o})()`);
+console.log(JSON.stringify(r,null,1));
+await b.metrics(1440,900,false);await b.goto('http://127.0.0.1:4320/index.html?lang=ar');await sleep(1800);
+await b.shot('pill-zoom.png',{clip:{x:1100,y:20,width:340,height:70,scale:3}});p.kill();process.exit(0)})();

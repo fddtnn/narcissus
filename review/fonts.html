@@ -1,0 +1,11 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500&family=Reem+Kufi:wght@400;500&family=Noto+Naskh+Arabic:wght@500&family=Aref+Ruqaa&family=Alexandria:wght@300;400&family=Tajawal:wght@400&family=IBM+Plex+Sans+Arabic:wght@400&family=Noto+Kufi+Arabic:wght@400&family=Markazi+Text:wght@500&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<style>@font-face{font-family:MA;src:url(Montserrat-Arabic-Light.otf);font-weight:300}@font-face{font-family:MA;src:url(Montserrat-Arabic-Regular.otf);font-weight:400}
+body{margin:0;background:#fbf9f5;color:#222421;font-family:sans-serif}.r{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:18px 30px;border-bottom:1px solid #dcd6cc;align-items:center}
+.l{direction:ltr;font:13px monospace;color:#8f293c}h1{margin:0;font-size:58px;font-weight:500;line-height:1.2}p{margin:6px 0 0;font-size:17px;line-height:1.8;max-width:560px;color:#555}</style></head><body>
+<script>
+const H=[['Noto Naskh Arabic (current)'],['El Messiri'],['Reem Kufi'],['Markazi Text'],['Aref Ruqaa'],['Amiri']];
+const B=[['Alexandria','300'],['MA','300'],['Tajawal','400'],['IBM Plex Sans Arabic','400'],['Noto Kufi Arabic','400']];
+let s='';H.forEach((h,i)=>{const f=h[0].replace(' (current)','');const b=B[i%B.length];s+=`<div class="r"><div class="l">${h[0]}<br>+ ${b[0]=='MA'?'Montserrat Arabic':b[0]}</div><div><h1 style="font-family:'${f}'">جمالٌ يزهر بكِ.</h1><p style="font-family:'${b[0]}';font-weight:${b[1]}">لحظات لكِ وحدكِ، وتجربة جمال بتفاصيل مختلفة. اكتشفي خدمات الشعر والأظافر والمكياج في النرجس الأبيض. مكياج سهرة · 300 ر.س</p></div></div>`});
+s+='<div class="r"><div class="l">body fonts</div><div>'+B.map(b=>`<p style="font-family:'${b[0]}';font-weight:${b[1]}"><b style="font:12px monospace;color:#8f293c">${b[0]=='MA'?'Montserrat Arabic':b[0]}</b> — اختاري الخدمات والأخصائية والموعد بخطوات بسيطة. الأظافر، الشعر، يزهر بكِ، في</p>`).join('')+'</div></div>';
+document.body.innerHTML=s;</script></body></html>
